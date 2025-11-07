@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RonnieAi – Your Smart AI Assistant</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --primary: #4a90e2;
+  --primary-dark: #3a7bc8;
+  --secondary: #ff6b6b;
+  --bg: #f9f9fb;
+  --card-bg: #ffffff;
+  --text: #333333;
+  --text-light: #666666;
+  --accent: #e0f7fa;
+  --radius: 12px;
+  --shadow: 0 4px 12px rgba(0,0,0,0.1);
+  --transition: all 0.3s ease;
+}
+
+[data-theme="dark"] {
+  --primary: #5da8ff;
+  --primary-dark: #4a90e2;
+  --secondary: #ff8585;
+  --bg: #1a1a2e;
+  --card-bg: #16213e;
+  --text: #e6e6e6;
+  --text-light: #b0b0b0;
+  --accent: #0f3460;
+  --shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: var(--transition);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 1rem 0;
+  box-shadow: var(--shadow);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.theme-toggle {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.theme-toggle:hover {
+  background: rgba(255,255,255,0.3);
+  transform: rotate(30deg);
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: linear-gradient(to right, var(--accent), #fce4ec);
+  border-radius: 0 0 var(--radius) var(--radius);
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.05"><path d="M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z" fill="%23000"/></svg>');
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  color: var(--text-light);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.buttons a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  background: var(--primary);
+  color: white;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  font-weight: 600;
+}
+
+.buttons a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.buttons a.secondary {
+  background: white;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+
+/* Stats */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+  min-width: 150px;
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-card i {
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.stat-card .number {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.stat-card .label {
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+/* FAQ Section */
+.faq-section {
+  padding: 2rem 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary);
+}
+
+.section-header p {
+  color: var(--text-light);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.search-container {
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  position: relative;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 1rem 1rem 1rem 3rem;
+  border-radius: var(--radius);
+  border: 1px solid #ddd;
+  font-size: 1rem;
+  background: var(--card-bg);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.search-container input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+}
+
+.search-container i {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+}
+
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--card-bg);
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: var(--shadow);
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 10;
+  display: none;
+}
+
+.suggestion-item {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+  transition: var(--transition);
+}
+
+.suggestion-item:hover {
+  background: var(--accent);
+}
+
+.faq-categories {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.category-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  background: var(--card-bg);
+  border: 1px solid #ddd;
+  color: var(--text);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.category-btn.active, .category-btn:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.faq-item {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.faq-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.faq-question {
+  padding: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.faq-question:hover {
+  background: var(--accent);
+}
+
+.faq-question i {
+  transition: var(--transition);
+}
+
+.faq-item.active .faq-question i {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  padding: 0 1.5rem;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  color: var(--text-light);
+}
+
+.faq-item.active .faq-answer {
+  padding: 0 1.5rem 1.5rem;
+  max-height: 500px;
+}
+
+.popular-questions {
+  margin-top: 3rem;
+}
+
+.popular-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+.popular-item {
+  background: var(--card-bg);
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.popular-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.popular-item i {
+  color: var(--secondary);
+}
+
+/* Chat Bubble */
+.chat-bubble {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 1rem 1.2rem;
+  border-radius: 50px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  animation: pulse 2s infinite;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 100;
+  transition: var(--transition);
+}
+
+.chat-bubble:hover {
+  transform: scale(1.05);
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Chat Window */
+.chat-window {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 350px;
+  max-height: 500px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 100;
+  transition: var(--transition);
+}
+
+.chat-header {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 1rem;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: normal;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4caf50;
+  animation: blink 2s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.3; }
+}
+
+.chat-close {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-input {
+  display: flex;
+  border-top: 1px solid #ddd;
+  background: var(--card-bg);
+}
+
+.chat-input input {
+  flex: 1;
+  border: none;
+  padding: 0.75rem;
+  font-size: 1rem;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+}
+
+.chat-input button {
+  border: none;
+  background: var(--primary);
+  color: white;
+  padding: 0 1rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: var(--transition);
+}
+
+.chat-input button:hover {
+  background: var(--primary-dark);
+}
+
+/* Messages */
+.message {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  max-width: 80%;
+  word-wrap: break-word;
+  line-height: 1.4;
+  position: relative;
+  animation: messageAppear 0.3s ease;
+}
+
+@keyframes messageAppear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.user {
+  background: var(--primary);
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 5px;
+}
+
+.ronnie {
+  background: var(--accent);
+  color: var(--text);
+  align-self: flex-start;
+  border-bottom-left-radius: 5px;
+}
+
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.75rem 1rem;
+  background: var(--accent);
+  border-radius: var(--radius);
+  align-self: flex-start;
+  max-width: 80px;
+  margin-bottom: 1rem;
+}
+
+.typing-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-light);
+  animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typing {
+  0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* Footer */
+footer {
+  background: var(--card-bg);
+  padding: 2rem 0;
+  margin-top: 3rem;
+  border-top: 1px solid #eee;
+  text-align: center;
+  color: var(--text-light);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .chat-window {
+    width: calc(100vw - 40px);
+    right: 20px;
+    left: 20px;
+  }
+  
+  .stats {
+    gap: 15px;
+  }
+  
+  .stat-card {
+    min-width: 120px;
+    padding: 1rem;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="container header-content">
+    <div class="logo">
+      <i class="fas fa-robot"></i>
+      <span>RonnieAi</span>
+    </div>
+    <button class="theme-toggle" id="themeToggle">
+      <i class="fas fa-moon"></i>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Need Help? Ask RonnieAi.</h1>
+    <p>Your intelligent assistant is here to help 24/7 with instant answers to all your questions.</p>
+    <div class="buttons">
+      <a class="secondary" id="openChat">
+        <i class="fas fa-comments"></i> Talk to RonnieAi
+      </a>
+      <a href="#faq">
+        <i class="fas fa-question-circle"></i> Browse FAQs
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="stats">
+    <div class="stat-card">
+      <i class="fas fa-users"></i>
+      <div class="number" id="visitorCount">1,247</div>
+      <div class="label">Active Users</div>
+    </div>
+    <div class="stat-card">
+      <i class="fas fa-question-circle"></i>
+      <div class="number" id="faqCount">142</div>
+      <div class="label">FAQs Answered</div>
+    </div>
+    <div class="stat-card">
+      <i class="fas fa-comments"></i>
+      <div class="number" id="chatCount">89%</div>
+      <div class="label">Satisfaction Rate</div>
+    </div>
+    <div class="stat-card">
+      <i class="fas fa-clock"></i>
+      <div class="number">< 2s</div>
+      <div class="label">Avg. Response Time</div>
+    </div>
+  </div>
+
+  <section class="faq-section" id="faq">
+    <div class="section-header">
+      <h2>Frequently Asked Questions</h2>
+      <p>Find quick answers to common questions. Can't find what you're looking for? Ask RonnieAi directly!</p>
+    </div>
+
+    <div class="search-container">
+      <i class="fas fa-search"></i>
+      <input type="text" id="faqsearch" placeholder="Search for answers...">
+      <div class="suggestions" id="suggestions"></div>
+    </div>
+
+    <div class="faq-categories">
+      <button class="category-btn active" data-category="all">All Questions</button>
+      <button class="category-btn" data-category="account">Account</button>
+      <button class="category-btn" data-category="billing">Billing</button>
+      <button class="category-btn" data-category="technical">Technical</button>
+      <button class="category-btn" data-category="general">General</button>
+    </div>
+
+    <div class="faq-grid" id="faqList"></div>
+
+    <div class="popular-questions">
+      <div class="section-header">
+        <h3>Popular Questions</h3>
+        <p>Questions our users ask most frequently</p>
+      </div>
+      <div class="popular-list" id="popularList"></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="container">
+    <p>© 2025 RonnieAi. All rights reserved. | Your Smart AI Assistant</p>
+  </div>
+</footer>
+
+<div class="chat-bubble" id="chatBubble">
+  <i class="fas fa-comment-dots"></i> RonnieAi
+</div>
+
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <span>RonnieAi Assistant</span>
+    <div class="chat-status">
+      <div class="status-dot"></div>
+      <span>Online</span>
+    </div>
+    <button class="chat-close" id="chatClose">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="message ronnie">
+      Hello! I'm RonnieAi, your smart assistant. How can I help you today?
+    </div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Type your question...">
+    <button id="sendBtn">
+      <i class="fas fa-paper-plane"></i>
+    </button>
+  </div>
+</div>
+
+<script>
+// Theme Toggle
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = themeToggle.querySelector('i');
+
+themeToggle.addEventListener('click', () => {
+  const currentTheme = document.documentElement.getAttribute('data-theme');
+  if (currentTheme === 'dark') {
+    document.documentElement.removeAttribute('data-theme');
+    themeIcon.className = 'fas fa-moon';
+    localStorage.setItem('theme', 'light');
+  } else {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    themeIcon.className = 'fas fa-sun';
+    localStorage.setItem('theme', 'dark');
+  }
+});
+
+// Set initial theme
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme === 'dark') {
+  document.documentElement.setAttribute('data-theme', 'dark');
+  themeIcon.className = 'fas fa-sun';
+}
+
+// Enhanced FAQ Data with categories and popularity
+const faqs = [
+  { 
+    question: "How do I reset my password?", 
+    answer: "Click 'Forgot Password' on the login page and follow the instructions sent to your email. You'll receive a secure link to create a new password.", 
+    category: "account",
+    popularity: 95
+  },
+  { 
+    question: "Where can I find my order history?", 
+    answer: "Log in to your account and navigate to 'My Account' > 'Order History'. There you can view all past and current orders with detailed information.", 
+    category: "account",
+    popularity: 87
+  },
+  { 
+    question: "How do I contact customer support?", 
+    answer: "You can contact our support team 24/7 through this chat, email at support@ronnieai.com, or call us at 1-800-RONNIE.", 
+    category: "general",
+    popularity: 78
+  },
+  { 
+    question: "Can I change my email address?", 
+    answer: "Yes, go to 'Settings' > 'Account Info' and update your email address. You'll need to verify the new email address for security purposes.", 
+    category: "account",
+    popularity: 72
+  },
+  { 
+    question: "What payment methods do you accept?", 
+    answer: "We accept all major credit cards (Visa, MasterCard, American Express), PayPal, Apple Pay, and Google Pay.", 
+    category: "billing",
+    popularity: 85
+  },
+  { 
+    question: "How do I cancel my subscription?", 
+    answer: "Go to 'Account Settings' > 'Subscriptions' and click 'Cancel Subscription'. Your access will continue until the end of your current billing period.", 
+    category: "billing",
+    popularity: 68
+  },
+  { 
+    question: "Is my data secure with RonnieAi?", 
+    answer: "Absolutely! We use bank-level encryption and follow strict data protection protocols. Your data is never shared with third parties without your explicit consent.", 
+    category: "technical",
+    popularity: 92
+  },
+  { 
+    question: "How do I update the app?", 
+    answer: "For mobile apps, visit your app store and check for updates. For web version, we update automatically - just refresh your browser.", 
+    category: "technical",
+    popularity: 65
+  },
+  { 
+    question: "What is your refund policy?", 
+    answer: "We offer a 30-day money-back guarantee for all our premium plans. Contact our support team to initiate a refund request.", 
+    category: "billing",
+    popularity: 79
+  },
+  { 
+    question: "Can I use RonnieAi on multiple devices?", 
+    answer: "Yes, you can access RonnieAi from up to 5 different devices simultaneously with a single account.", 
+    category: "account",
+    popularity: 81
+  },
+  { 
+    question: "How does the AI learning work?", 
+    answer: "RonnieAi uses advanced machine learning algorithms that improve with each interaction. The more you use it, the better it understands your preferences and needs.", 
+    category: "technical",
+    popularity: 74
+  },
+  { 
+    question: "Is there a free trial available?", 
+    answer: "Yes, we offer a 14-day free trial for all our premium features. No credit card required to start the trial.", 
+    category: "billing",
+    popularity: 90
+  }
+];
+
+// FAQ Rendering with categories
+const faqList = document.getElementById('faqList');
+const faqSearch = document.getElementById('faqsearch');
+const suggestions = document.getElementById('suggestions');
+const categoryBtns = document.querySelectorAll('.category-btn');
+const popularList = document.getElementById('popularList');
+
+let currentCategory = 'all';
+
+function renderFAQs(filteredFAQs) {
+  faqList.innerHTML = "";
+  
+  if (filteredFAQs.length === 0) {
+    faqList.innerHTML = `<div style="text-align: center; padding: 2rem; color: var(--text-light);">No questions found. Try a different search term or category.</div>`;
+    return;
+  }
+  
+  filteredFAQs.forEach(faq => {
+    const item = document.createElement('div');
+    item.className = 'faq-item';
+    item.setAttribute('data-category', faq.category);
+    item.innerHTML = `
+      <div class="faq-question">
+        <span>${faq.question}</span>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="faq-answer">${faq.answer}</div>
+    `;
+    
+    const question = item.querySelector('.faq-question');
+    const answer = item.querySelector('.faq-answer');
+    
+    question.addEventListener('click', () => {
+      // Close other open FAQs
+      document.querySelectorAll('.faq-item.active').forEach(activeItem => {
+        if (activeItem !== item) {
+          activeItem.classList.remove('active');
+        }
+      });
+      
+      item.classList.toggle('active');
+      
+      // Track FAQ views for popularity
+      if (item.classList.contains('active')) {
+        faq.popularity = (faq.popularity || 0) + 1;
+        updatePopularQuestions();
+      }
+    });
+    
+    faqList.appendChild(item);
+  });
+}
+
+// Render popular questions
+function updatePopularQuestions() {
+  const popularFAQs = [...faqs].sort((a, b) => (b.popularity || 0) - (a.popularity || 0)).slice(0, 5);
+  
+  popularList.innerHTML = "";
+  popularFAQs.forEach(faq => {
+    const item = document.createElement('div');
+    item.className = 'popular-item';
+    item.innerHTML = `
+      <i class="fas fa-fire"></i>
+      <span>${faq.question}</span>
+    `;
+    
+    item.addEventListener('click', () => {
+      // Find and open the corresponding FAQ
+      const faqItem = document.querySelector(`.faq-item[data-category="${faq.category}"] .faq-question:contains("${faq.question}")`)?.closest('.faq-item');
+      if (faqItem) {
+        document.querySelectorAll('.faq-item.active').forEach(activeItem => {
+          activeItem.classList.remove('active');
+        });
+        faqItem.classList.add('active');
+        faqItem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+    
+    popularList.appendChild(item);
+  });
+}
+
+// Search functionality with suggestions
+faqSearch.addEventListener('input', () => {
+  const query = faqSearch.value.toLowerCase();
+  
+  // Show suggestions
+  if (query.length > 0) {
+    const matchedFAQs = faqs.filter(f => 
+      f.question.toLowerCase().includes(query) || 
+      f.answer.toLowerCase().includes(query)
+    ).slice(0, 5);
+    
+    if (matchedFAQs.length > 0) {
+      suggestions.innerHTML = "";
+      matchedFAQs.forEach(faq => {
+        const suggestion = document.createElement('div');
+        suggestion.className = 'suggestion-item';
+        suggestion.textContent = faq.question;
+        suggestion.addEventListener('click', () => {
+          faqSearch.value = faq.question;
+          suggestions.style.display = 'none';
+          filterFAQs();
+        });
+        suggestions.appendChild(suggestion);
+      });
+      suggestions.style.display = 'block';
+    } else {
+      suggestions.style.display = 'none';
+    }
+  } else {
+    suggestions.style.display = 'none';
+  }
+  
+  filterFAQs();
+});
+
+// Close suggestions when clicking outside
+document.addEventListener('click', (e) => {
+  if (!faqSearch.contains(e.target) && !suggestions.contains(e.target)) {
+    suggestions.style.display = 'none';
+  }
+});
+
+// Category filtering
+categoryBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    categoryBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCategory = btn.getAttribute('data-category');
+    filterFAQs();
+  });
+});
+
+// Filter FAQs based on search and category
+function filterFAQs() {
+  const query = faqSearch.value.toLowerCase();
+  
+  let filtered = faqs;
+  
+  // Apply category filter
+  if (currentCategory !== 'all') {
+    filtered = filtered.filter(f => f.category === currentCategory);
+  }
+  
+  // Apply search filter
+  if (query) {
+    filtered = filtered.filter(f => 
+      f.question.toLowerCase().includes(query) || 
+      f.answer.toLowerCase().includes(query)
+    );
+  }
+  
+  renderFAQs(filtered);
+}
+
+// Initialize FAQs
+filterFAQs();
+updatePopularQuestions();
+
+// Update visitor count with random fluctuation
+function updateVisitorCount() {
+  const visitorElement = document.getElementById('visitorCount');
+  let count = parseInt(visitorElement.textContent.replace(',', ''));
+  
+  // Randomly fluctuate the count
+  const change = Math.floor(Math.random() * 10) - 3; // -3 to +6
+  count = Math.max(1200, count + change);
+  
+  visitorElement.textContent = count.toLocaleString();
+}
+
+setInterval(updateVisitorCount, 5000);
+
+// Update FAQ count
+document.getElementById('faqCount').textContent = faqs.length;
+
+// Chat Logic
+const chatBubble = document.getElementById('chatBubble');
+const chatWindow = document.getElementById('chatWindow');
+const chatMessages = document.getElementById('chatMessages');
+const chatInput = document.getElementById('chatInput');
+const sendBtn = document.getElementById('sendBtn');
+const chatClose = document.getElementById('chatClose');
+const openChatBtn = document.getElementById('openChat');
+
+// Open chat from button
+openChatBtn.addEventListener('click', () => {
+  chatWindow.style.display = 'flex';
+  chatInput.focus();
+});
+
+chatBubble.addEventListener('click', () => {
+  chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
+  if (chatWindow.style.display === 'flex') {
+    chatInput.focus();
+  }
+});
+
+chatClose.addEventListener('click', () => {
+  chatWindow.style.display = 'none';
+});
+
+function addMessage(msg, sender) {
+  const div = document.createElement('div');
+  div.className = `message ${sender}`;
+  chatMessages.appendChild(div);
+  
+  let i = 0;
+  if (sender === 'ronnie') {
+    div.textContent = '';
+    const interval = setInterval(() => {
+      div.textContent += msg[i];
+      i++;
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      if (i >= msg.length) clearInterval(interval);
+    }, 30);
+  } else {
+    div.textContent = msg;
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+}
+
+// Show typing indicator
+function showTypingIndicator() {
+  const indicator = document.createElement('div');
+  indicator.className = 'typing-indicator';
+  indicator.innerHTML = `
+    <div class="typing-dot"></div>
+    <div class="typing-dot"></div>
+    <div class="typing-dot"></div>
+  `;
+  chatMessages.appendChild(indicator);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+  return indicator;
+}
+
+// Smart matching with enhanced responses
+function ronnieReply(userMsg) {
+  const lower = userMsg.toLowerCase();
+  let bestMatch = '';
+  let maxScore = 0;
+
+  // Check for exact matches first
+  faqs.forEach(f => {
+    let score = 0;
+    f.question.toLowerCase().split(' ').forEach(word => {
+      if (word.length > 3 && lower.includes(word)) score += 2;
+      else if (lower.includes(word)) score += 1;
+    });
+    if (score > maxScore) { 
+      maxScore = score; 
+      bestMatch = f.answer; 
+    }
+  });
+
+  // If good match found
+  if (maxScore > 1) {
+    const typingIndicator = showTypingIndicator();
+    setTimeout(() => {
+      typingIndicator.remove();
+      addMessage(bestMatch, 'ronnie');
+    }, 1000);
+  } else {
+    // Check for common phrases
+    const commonPhrases = {
+      'hello': "Hello! How can I assist you today?",
+      'hi': "Hi there! What can I help you with?",
+      'thanks': "You're welcome! Is there anything else I can help with?",
+      'thank you': "You're welcome! Is there anything else I can help with?",
+      'bye': "Goodbye! Feel free to come back if you have more questions.",
+      'goodbye': "Goodbye! Feel free to come back if you have more questions.",
+      'help': "I'm here to help! You can ask me questions about your account, billing, technical issues, or anything else related to RonnieAi.",
+      'what can you do': "I can answer questions about RonnieAi, help with account issues, explain features, assist with billing questions, and more! Try asking me something specific."
+    };
+    
+    let response = commonPhrases[lower];
+    
+    if (!response) {
+      // Check for partial matches in common phrases
+      for (const [phrase, reply] of Object.entries(commonPhrases)) {
+        if (lower.includes(phrase)) {
+          response = reply;
+          break;
+        }
+      }
+    }
+    
+    const typingIndicator = showTypingIndicator();
+    setTimeout(() => {
+      typingIndicator.remove();
+      if (response) {
+        addMessage(response, 'ronnie');
+      } else {
+        addMessage("I'm not sure I understand. Could you try rephrasing your question? Or you can browse our FAQs for more specific answers.", 'ronnie');
+      }
+    }, 1000);
+  }
+}
+
+sendBtn.addEventListener('click', () => {
+  const msg = chatInput.value.trim();
+  if (!msg) return;
+  addMessage(msg, 'user');
+  chatInput.value = '';
+  ronnieReply(msg);
+});
+
+chatInput.addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') sendBtn.click();
+});
+
+// Auto-open chat on page load (after a delay)
+setTimeout(() => {
+  if (Math.random() > 0.7) { // 30% chance to auto-open
+    chatWindow.style.display = 'flex';
+  }
+}, 3000);
+</script>
+</body>
+</html>
